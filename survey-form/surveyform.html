@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="styles.css">
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+    <h1 id="title">SCDF Turnout Form</h1>
+    <p id="description">Manning for Rota
+      <select>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+      </select>
+    </p>
+    <form id="survey-form">
+      
+      <fieldset class="personal-details">
+        <div class="form-group">
+  <label for="name" id="name-label">Enter Your Name:</label>
+  <input id="name" name="name" type="text" placeholder="James" required class="personal-info"/>
+</div>
+
+        <div class="form-group">
+        <label for="email" id="email-label">Enter Your Email: </label><input id="email" name="email" type="email" placeholder="@gmail.com" required class="personal-info"/></div>
+        <div class="form-group">
+        <label for="number" id="number-label">Enter Your Number: </label><input id="number" name="number" type="number" min="0" max="99999999" minlength="8" maxlength="8" placeholder="+65" required class="personal-info"/></div>
+        <div class="form-group">
+        <label for="vocation" id="vocation-label" class="vocation personal-info">Select your vocation: </label>
+          <select id="dropdown" name="vocation">
+            <option value="">Select one</option>
+            <option value="1">Firefighter</option>
+            <option value="2">EMS</option>
+            <option value="3">Watchroom</option>
+          </select>
+</div>
+<div class="form-group">
+        <label for="nsf"><input id="nsf" type="radio" name="service-type" value="nsf" checked /> NSF</label>
+        <label for="regular"><input id="regular" type="radio" name="service-type" value="regular" /> Regular</label>
+        </div>
+      </fieldset>
+      <fieldset class="select-appliance">
+        <h3>What is your turnout?</h3>
+<div class="turnout">
+        <label><input id="PL241" type="checkbox" name="appliance" value="PL241" class="appliance">PL241</label>
+        <label><input id="PL242E" type="checkbox" name="appliance" value="PL242E" class="appliance">PL242E</label>
+        <label><input id="LF241E" type="checkbox" name="appliance" value="LF241E" class="appliance">LF241E</label>
+        <label><input id="Special" type="checkbox" name="appliance" value="Special" class="appliance"> Special Appliance</label>
+
+        <label for="others">
+  <input id="others" type="checkbox" name="appliance" value="others"> Others:
+</label>
+<label for="additional-appliance" class="appliance">
+  (Please specify)
+</label>
+<textarea id="additional-appliance" placeholder="Appliance"></textarea>
+
+</div>
+      </fieldset>
+      <span><input type="submit" id="submit" /></span>
+    </form>
+    </div>
+  </body>
+</html>

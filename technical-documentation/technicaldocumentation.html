@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+  </head>
+<body>
+  <nav id="navbar">
+    <header class="nav-header">DNS Documentation</header>
+    <ul class="nav-ul">
+      <li><a class="nav-link" href="#Overview">Overview</a></li>
+      <li><a class="nav-link" href="#IP_Addresses">IP Addresses</a></li>
+      <li><a class="nav-link" href="#How_DNS_Works">How DNS Works</a></li>
+      <li><a class="nav-link" href="#Server_Types">Server Types</a></li>
+      <li><a class="nav-link" href="#DNS_Locations">DNS Locations</a></li>
+    </ul>
+  </nav>
+  
+  <main id="main-doc">
+    <h1>DNS Explained</h1>
+  <p><em>The Internet's Phonebook – Explained Simply</em></p>
+
+  <hr>
+
+   <section id="Overview" class="main-section">
+    <header class="section-header">Overview</header>
+    <p>
+    The Domain Name System (DNS) translates human-friendly domain names like <code>example.com</code> into IP addresses like <code>93.184.216.34</code>, as computers only understand numbers.
+    This process allows users to access websites using names instead of numbers.
+    </p>
+   </section>
+   <section id="IP_Addresses" class="main-section">
+     <header class="section-header">IP Addresses</header>
+     <p>An IP address is a unique number that identifies a device on a network.</p>
+
+<p>Just like your house needs an address so people can send you mail, a website or device needs an IP address so data can be sent to it.</p>
+     
+    <p>Websites have IP addresses so they can be visited, and devices have IP addresses to communicate with each other</p>
+   </section>
+   <section id="How_DNS_Works" class="main-section">
+    <header class="section-header">How DNS Works</header>
+    <ol id="dns-system">
+      <li class="dns-system-list">User inputs a site into their browser<br><i id="skip-dns">User can straight away type in an IP address and entire lookup process can be skipped if valid</i></li>
+      <li class="dns-system-list">Computer checks cache, which is a temporary storage area for recently accessed data for fast retrieval</li>
+      <li class="dns-system-list">If IP not in browser or OS cache, computer sends a request to the DNS Resolver, sort of a middleman, typically run by their internet service provider</li>
+      <li class="dns-system-list">Resolver checks its own cache, and if IP isn't found, sends a request to a series of DNS name servers, as described below</li>
+      <li class="dns-system-list">When IP is retrieved, computer can then access the website as intended</li>
+     </ol>
+    </section>
+   <section id="Server_Types" class="main-section">
+     <header class="section-header">Server Types</header>
+     <ul>
+       <li>Root Name Server
+         <p>This server redirects the resolver to the appropriate TLD server according to the domain name extension, i.e <code>.com</code> or <code>.net</code></p>
+       </li>
+       <li>Top Level Domain Server
+          <p>Similarly to the Root server, this server redirects the resolver to the appropriate Authoritative Name Server, this time according to the 2nd level domain name, i.e <code>google.com</code></p>
+       </li>
+       <li>Authoritative Name Server
+         <p>This server is responsible for storing DNS records for the domain, including the mapping of the domain name to its IP address. It sends the IP address to the resolver, and resolver sends it back to the requester</p>
+       </li>
+     </ul>
+   </section>
+   <section id="DNS_Locations" class="main-section">
+     <header class="section-header">DNS Locations</header>
+     <ul>
+       <li>Root Name Server
+       <p>There are 13 of these servers A-M globally, each with hundreds of physical copies, mirrored via Anycast. The closest server will respond
+        </p>
+         <p>E.g. <code>a.root-servers.net</code> is managed by Verisign</p>
+       </li>
+       <li>TLD Server
+         <p>Managed by registries like Verisign as well, in major cities globally</p>
+         <p>E.g. The SGNIC at Pasir Panjang manages the TLD server for <code>.sg</code> domains</p>
+       </li>
+       <li>Public Resolvers
+         <p>Besides your ISP, your computer may use public resolvers like Google's one, with an IP of <code>8.8.8.8</code> / <code>8.8.4.4</code></p>
+       </li>
+       <li>Authoritative Name Server
+         <p>Located anywhere in the world, hosted in a data center somewhere operated by a web hosting company, like GoDaddy, and can be anycasted as well</p>
+       </li>
+     </ul>
+   </section>
+     </main>
+    </body>
